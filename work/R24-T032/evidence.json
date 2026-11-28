@@ -1,0 +1,91 @@
+{
+  "task": "R24-T032",
+  "module": "algorithms/math/prime_check.py",
+  "python_version": "3.15.2",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python3 -m pytest tests/test_math.py -k TestPrimeTest",
+  "pytest_returncode": 0,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/raj/Documents/Snaisem1/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 62 items / 60 deselected / 2 selected\n\ntests/test_math.py::TestPrimeTest::test_prime_check_boundaries PASSED    [ 50%]\ntests/test_math.py::TestPrimeTest::test_prime_test PASSED                [100%]\n\n======================= 2 passed, 60 deselected in 0.03s =======================",
+  "boundary_cases": [
+    {
+      "input": -5,
+      "expected": false,
+      "category": "unsupported/interior_non_positive",
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": 0,
+      "expected": false,
+      "category": "boundary_zero",
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": 1,
+      "expected": false,
+      "category": "boundary_below_smallest_prime",
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": 2,
+      "expected": true,
+      "category": "boundary_smallest_prime",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": 3,
+      "expected": true,
+      "category": "interior_prime",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": 4,
+      "expected": false,
+      "category": "boundary_smallest_composite",
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": 9,
+      "expected": false,
+      "category": "boundary_odd_composite",
+      "actual": false,
+      "passed": true
+    },
+    {
+      "input": 11,
+      "expected": true,
+      "category": "boundary_prime_below_12",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "input": 12,
+      "expected": false,
+      "category": "boundary_exclusive_upper_12",
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "exclusive_range_12": {
+    "expected": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "actual": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "passed": true
+  }
+}

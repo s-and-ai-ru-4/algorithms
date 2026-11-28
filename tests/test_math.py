@@ -313,6 +313,22 @@ class TestPrimeTest(unittest.TestCase):
                 counter += 1
         self.assertEqual(25, counter)
 
+    def test_prime_check_boundaries(self):
+        """Verify boundary cases around 1, 2, 9, 11 and exclusive upper bound 12."""
+        self.assertFalse(prime_check(-5))
+        self.assertFalse(prime_check(0))
+        self.assertFalse(prime_check(1))
+
+        self.assertTrue(prime_check(2))
+        self.assertTrue(prime_check(3))
+        self.assertFalse(prime_check(4))
+
+        self.assertFalse(prime_check(9))
+        self.assertTrue(prime_check(11))
+        self.assertFalse(prime_check(12))
+
+        self.assertEqual([2, 3, 5, 7, 11], [i for i in range(12) if prime_check(i)])
+
 
 class TestPythagoras(unittest.TestCase):
     """[summary]
