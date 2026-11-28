@@ -19,6 +19,7 @@ from algorithms.dynamic_programming import (
     house_robber,
     int_divide,
     longest_increasing_subsequence,
+    matrix_chain_order,
     max_profit_naive,
     max_profit_optimized,
     planting_trees,
@@ -309,6 +310,37 @@ class TestRegexMatching(unittest.TestCase):
         s = "abb"
         p = "ab*"
         self.assertTrue(regex_matching.is_match(s, p))
+
+
+class TestMatrixChainOrder(unittest.TestCase):
+    """Failure / absent-result and recovery tests for matrix_chain_order."""
+
+    def test_absent_result_branches_and_caller_state(self):
+        # Empty chain (n=0), single dimension (n=1), single matrix (n=2):
+        # range(2, n) is empty at line 39 so zero-initialized tables return at line 51.
+        empty: list[int] = []
+        self.assertEqual(([], []), matrix_chain_order(empty))
+        self.assertEqual([], empty)
+
+        single_dim = [10]
+        self.assertEqual(([[0]], [[0]]), matrix_chain_order(single_dim))
+        self.assertEqual([10], single_dim)
+
+        single_matrix = [10, 20]
+        self.assertEqual(
+            ([[0, 0], [0, 0]], [[0, 0], [0, 0]]),
+            matrix_chain_order(single_matrix),
+        )
+        self.assertEqual([10, 20], single_matrix)
+
+        # Ordinary valid calls still succeed after absent-result calls.
+        zero_chain = [2, 0, 3]
+        cost_zero, _ = matrix_chain_order(zero_chain)
+        self.assertEqual(0, cost_zero[1][2])
+
+        valid_chain = [30, 35, 15, 5, 10, 20, 25]
+        cost_valid, _ = matrix_chain_order(valid_chain)
+        self.assertEqual(15125, cost_valid[1][6])
 
 
 if __name__ == "__main__":

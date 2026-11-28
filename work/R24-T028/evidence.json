@@ -1,0 +1,111 @@
+{
+  "task": "R24-T028",
+  "module": "algorithms/dynamic_programming/matrix_chain_order.py",
+  "python_version": "3.15.2",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python -m pytest tests/test_dynamic_programming.py -k TestMatrixChainOrder",
+  "pytest_returncode": 0,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/raj/Documents/Snaisem1/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 32 items / 31 deselected / 1 selected\n\ntests/test_dynamic_programming.py::TestMatrixChainOrder::test_absent_result_branches_and_caller_state PASSED [100%]\n\n======================= 1 passed, 31 deselected in 0.02s =======================",
+  "absent_result_cases": [
+    {
+      "input": [],
+      "branch": "n=0, range(2, 0) empty",
+      "expected": [
+        [],
+        []
+      ],
+      "actual": [
+        [],
+        []
+      ],
+      "caller_preserved": true
+    },
+    {
+      "input": [
+        10
+      ],
+      "branch": "n=1, range(2, 1) empty",
+      "expected": [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "caller_preserved": true
+    },
+    {
+      "input": [
+        10,
+        20
+      ],
+      "branch": "n=2, range(2, 2) empty",
+      "expected": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "caller_preserved": true
+    }
+  ],
+  "post_failure_valid_calls": {
+    "[2, 0, 3]": 0,
+    "[30, 35, 15, 5, 10, 20, 25]": 15125
+  }
+}

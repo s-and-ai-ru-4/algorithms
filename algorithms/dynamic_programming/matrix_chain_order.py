@@ -19,6 +19,13 @@ _INF = float("inf")
 def matrix_chain_order(array: list[int]) -> tuple[list[list[int]], list[list[int]]]:
     """Compute minimum multiplication cost and optimal split positions.
 
+    Absent-result / empty-chain behavior:
+        The contract is total on ``list[int]``. When ``len(array) <= 2``
+        (``[]``, ``[10]``, or a single-matrix chain ``[10, 20]``), the loop
+        ``for chain_length in range(2, n):`` does not execute and the function
+        returns zero-initialized ``n x n`` ``(matrix, sol)`` tables without
+        mutating ``array``.
+
     Args:
         array: List of matrix dimensions where matrix i has dimensions
                array[i-1] x array[i].
