@@ -9,6 +9,7 @@ from algorithms.stack import (
     first_switch_pairs,
     is_sorted,
     is_valid,
+    length_longest_path,
     remove_min,
     second_is_consecutive,
     second_stutter,
@@ -161,6 +162,65 @@ class TestOrderedStack(unittest.TestCase):
         self.assertEqual(6, stack.pop())
         self.assertEqual(4, stack.peek())
         self.assertEqual(3, stack.size())
+
+
+def _reference_longest_path(input_str: str) -> int:
+    """Independent path-reconstruction oracle for length_longest_path."""
+    if not input_str:
+        return 0
+    best = 0
+    prefix_by_depth: dict[int, str] = {}
+    for line in input_str.split("\n"):
+        depth = 0
+        while depth < len(line) and line[depth] == "\t":
+            depth += 1
+        name = line[depth:]
+        full_path = name if depth == 0 else f"{prefix_by_depth[depth - 1]}/{name}"
+        if "." in name:
+            best = max(best, len(full_path))
+        prefix_by_depth[depth] = full_path
+    return best
+
+
+class TestLongestAbsPath(unittest.TestCase):
+    """Reference-comparison regression tests for length_longest_path."""
+
+    SMALL_INPUTS = [
+        "",
+        "dir",
+        "dir\n\tsubdir",
+        "a.txt",
+        "a.b",
+        "dir\n\tfile.txt",
+        "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext",
+        "dir\n\tsubdir1\n\t\tfile1.ext\n\tsubdir2\n\t\tsubsubdir2\n\t\t\tfile2.ext",
+        "a\n\tb\n\t\tc.d\n\te.txt",
+        "root\n\ta\n\t\tb\n\t\t\tno_ext\n\tc.py",
+        "file1.txt\nfile2.jpeg",
+        "a\n\tfile.txt\nb.longfilename",
+        "d1\n\td2\n\t\tf1.c\nd3\n\tf2.c",
+        "x\n\ty\n\t\tz\n\t\t\ta.b\n\tw\n\t\tverylongfilename.ext",
+        "dir\n\tfile.tar.gz",
+        "a\n\tb.txt\n\t\tc\n\t\t\td.txt",
+        "a.b\n\tc.d",
+        "folder\n\tsub\n\t\tdeep\n\t\t\ta\n\t\t\tb",
+        "one\n\ttwo.txt\nthree\n\tfour\n\t\tfive.md",
+        "p\n\tq.a\nr\n\ts.bc",
+        "a\n\tb\n\t\tc\n\t\t\td\n\t\t\t\te.f",
+        "dir with spaces\n\tmy file.txt",
+    ]
+
+    def test_cross_check_against_independent_oracle(self):
+        for sample in self.SMALL_INPUTS:
+            expected = _reference_longest_path(sample)
+            actual = length_longest_path(sample)
+            self.assertEqual(expected, actual, f"Mismatch for {sample!r}")
+
+    def test_representative_example(self):
+        sample = (
+            "dir\n\tsubdir1\n\t\tfile1.ext\n\tsubdir2\n\t\tsubsubdir2\n\t\t\tfile2.ext"
+        )
+        self.assertEqual(32, length_longest_path(sample))
 
 
 if __name__ == "__main__":

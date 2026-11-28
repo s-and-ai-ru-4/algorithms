@@ -1,0 +1,122 @@
+{
+  "task": "R24-T033",
+  "module": "algorithms/stack/longest_abs_path.py",
+  "python_version": "3.15.2",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python -m pytest tests/test_stack.py -k TestLongestAbsPath",
+  "pytest_returncode": 0,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/raj/Documents/Snaisem1/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 12 items / 10 deselected / 2 selected\n\ntests/test_stack.py::TestLongestAbsPath::test_cross_check_against_independent_oracle PASSED [ 50%]\ntests/test_stack.py::TestLongestAbsPath::test_representative_example PASSED [100%]\n\n======================= 2 passed, 10 deselected in 0.01s =======================",
+  "sample_count": 22,
+  "comparisons": [
+    {
+      "input": "",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "input": "dir",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "input": "dir\n\tsubdir",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "input": "a.txt",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "input": "a.b",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "input": "dir\n\tfile.txt",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "input": "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext",
+      "expected": 20,
+      "actual": 20
+    },
+    {
+      "input": "dir\n\tsubdir1\n\t\tfile1.ext\n\tsubdir2\n\t\tsubsubdir2\n\t\t\tfile2.ext",
+      "expected": 32,
+      "actual": 32
+    },
+    {
+      "input": "a\n\tb\n\t\tc.d\n\te.txt",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "input": "root\n\ta\n\t\tb\n\t\t\tno_ext\n\tc.py",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "input": "file1.txt\nfile2.jpeg",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "input": "a\n\tfile.txt\nb.longfilename",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "input": "d1\n\td2\n\t\tf1.c\nd3\n\tf2.c",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "input": "x\n\ty\n\t\tz\n\t\t\ta.b\n\tw\n\t\tverylongfilename.ext",
+      "expected": 24,
+      "actual": 24
+    },
+    {
+      "input": "dir\n\tfile.tar.gz",
+      "expected": 15,
+      "actual": 15
+    },
+    {
+      "input": "a\n\tb.txt\n\t\tc\n\t\t\td.txt",
+      "expected": 15,
+      "actual": 15
+    },
+    {
+      "input": "a.b\n\tc.d",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "input": "folder\n\tsub\n\t\tdeep\n\t\t\ta\n\t\t\tb",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "input": "one\n\ttwo.txt\nthree\n\tfour\n\t\tfive.md",
+      "expected": 18,
+      "actual": 18
+    },
+    {
+      "input": "p\n\tq.a\nr\n\ts.bc",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "input": "a\n\tb\n\t\tc\n\t\t\td\n\t\t\t\te.f",
+      "expected": 11,
+      "actual": 11
+    },
+    {
+      "input": "dir with spaces\n\tmy file.txt",
+      "expected": 27,
+      "actual": 27
+    }
+  ]
+}

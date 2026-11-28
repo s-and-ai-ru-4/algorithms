@@ -18,6 +18,13 @@ from __future__ import annotations
 def length_longest_path(input_str: str) -> int:
     """Find the length of the longest absolute path to a file.
 
+    Representative result:
+        For ``"dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\tsubdir2\\n\\t\\t"
+        "subsubdir2\\n\\t\\t\\tfile2.ext"``,
+        the file paths are ``"dir/subdir1/file1.ext"`` (length 21) and
+        ``"dir/subdir2/subsubdir2/file2.ext"`` (length 32), so the function
+        returns ``32``.
+
     Args:
         input_str: A string encoding the file system structure using
             newlines and tabs.
