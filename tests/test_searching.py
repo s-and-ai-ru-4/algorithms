@@ -66,6 +66,12 @@ class TestSuite(unittest.TestCase):
         self.assertEqual(0, last_occurrence(array, 1))
         self.assertEqual(13, last_occurrence(array, 6))
 
+    def test_last_occurrence_anchors_and_neighbor(self):
+        self.assertEqual(3, last_occurrence([1, 2, 2, 2, 3, 4], 2))
+        self.assertEqual(-1, last_occurrence([1, 2, 3, 4, 5], 6))
+        self.assertEqual(4, last_occurrence([1, 2, 2, 2, 3, 4], 3))
+        self.assertEqual(4, last_occurrence([1, 2, 3, 4, 5], 5))
+
     def test_linear_search(self):
         array = [1, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 6]
         self.assertEqual(6, linear_search(array, 4))

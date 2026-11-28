@@ -1,0 +1,94 @@
+{
+  "task": "R24-T029",
+  "module": "algorithms/searching/last_occurrence.py",
+  "input_size_variable": "n = len(array)",
+  "python_version": "3.15.2",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python -m pytest tests/test_searching.py -k last_occurrence",
+  "pytest_returncode": 0,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/raj/Documents/Snaisem1/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/raj/Documents/Snaisem1/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 14 items / 12 deselected / 2 selected\n\ntests/test_searching.py::TestSuite::test_last_occurrence PASSED          [ 50%]\ntests/test_searching.py::TestSuite::test_last_occurrence_anchors_and_neighbor PASSED [100%]\n\n======================= 2 passed, 12 deselected in 0.01s =======================",
+  "anchors": [
+    {
+      "array": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "query": 2,
+      "expected": 3
+    },
+    {
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "query": 6,
+      "expected": -1
+    },
+    {
+      "array": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "query": 3,
+      "expected": 4
+    }
+  ],
+  "scaling_measurements": [
+    {
+      "n": 1000,
+      "repetitions": 5,
+      "median_ns": 875,
+      "range_ns": [
+        417,
+        1333
+      ],
+      "median_probes": 9,
+      "range_probes": [
+        3,
+        9
+      ],
+      "all_correct": true
+    },
+    {
+      "n": 10000,
+      "repetitions": 5,
+      "median_ns": 1667,
+      "range_ns": [
+        1209,
+        31625
+      ],
+      "median_probes": 13,
+      "range_probes": [
+        11,
+        13
+      ],
+      "all_correct": true
+    },
+    {
+      "n": 100000,
+      "repetitions": 5,
+      "median_ns": 3208,
+      "range_ns": [
+        2208,
+        8125
+      ],
+      "median_probes": 17,
+      "range_probes": [
+        13,
+        17
+      ],
+      "all_correct": true
+    }
+  ]
+}
