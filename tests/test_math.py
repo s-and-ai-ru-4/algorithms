@@ -339,6 +339,22 @@ class TestRabinMiller(unittest.TestCase):
         self.assertTrue(is_prime(13, 11))
         self.assertFalse(is_prime(6, 2))
 
+    def test_is_prime_boundaries_and_composite_nine(self):
+        import math
+
+        self.assertFalse(is_prime(1, 5))
+        self.assertTrue(is_prime(2, 5))
+        self.assertTrue(is_prime(3, 5))
+        self.assertFalse(is_prime(4, 5))
+        self.assertFalse(is_prime(9, 10))
+        self.assertTrue(is_prime(11, 10))
+
+        emitted = [n for n in range(12) if is_prime(n, 10)]
+        self.assertEqual([2, 3, 5, 7, 11], emitted)
+        for p in emitted:
+            for d in range(2, math.isqrt(p) + 1):
+                self.assertNotEqual(0, p % d)
+
 
 class TestRSA(unittest.TestCase):
     """[summary]

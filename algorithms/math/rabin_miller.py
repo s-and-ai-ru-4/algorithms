@@ -20,6 +20,14 @@ import secrets
 def is_prime(n: int, k: int) -> bool:
     """Test if n is probably prime using the Rabin-Miller algorithm.
 
+    Protected boundary and witness conditions:
+        - For ``n < 5``, only ``2`` and ``3`` return ``True`` (``1`` and ``4``
+          return ``False``).
+        - Composite ``9`` must be rejected (``_valid_witness`` returns ``True``
+          when squaring never reaches ``n - 1``).
+        - Across ``range(12)``, the primes are ``[2, 3, 5, 7, 11]``, and no
+          emitted prime has a divisor from ``2`` through ``isqrt(n)``.
+
     Args:
         n: The integer to test for primality.
         k: The number of rounds of testing (higher = more accurate).
