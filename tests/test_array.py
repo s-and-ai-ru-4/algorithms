@@ -73,6 +73,60 @@ class TestDeleteNth(unittest.TestCase):
         self.assertListEqual(
             delete_nth([20, 37, 20, 21, 37, 21, 21], n=1), [20, 37, 21]
         )
+
+    def test_delete_nth_naive_oracle_cross_check(self):
+        """Cross-check delete_nth_naive against independent reference oracle (R24-T053)."""
+        def oracle(arr: list[int], max_n: int) -> list[int]:
+            seen: dict[int, int] = {}
+            out: list[int] = []
+            for x in arr:
+                c = seen.get(x, 0)
+                if c < max_n:
+                    out.append(x)
+                    seen[x] = c + 1
+            return out
+
+        # Anchor from issue:
+        anchor_arr = [1, 2, 3, 1, 2, 1, 2, 3]
+        self.assertEqual([1, 2, 3, 1, 2, 3], delete_nth_naive(anchor_arr, 2))
+        self.assertEqual(oracle(anchor_arr, 2), delete_nth_naive(anchor_arr, 2))
+        # Ensure caller's input list is not mutated
+        self.assertEqual([1, 2, 3, 1, 2, 1, 2, 3], anchor_arr)
+
+        # Neighboring supported input:
+        neighbor_arr = [1, 2, 3, 1, 2, 1, 2, 3]
+        self.assertEqual([1, 2, 3], delete_nth_naive(neighbor_arr, 1))
+        self.assertEqual(oracle(neighbor_arr, 1), delete_nth_naive(neighbor_arr, 1))
+
+        # Enumerate small valid test cases:
+        test_inputs = [
+            ([], 0),
+            ([], 3),
+            ([1], 0),
+            ([1], 1),
+            ([1, 1, 1], 1),
+            ([1, 1, 1], 2),
+            ([1, 1, 1], 3),
+            ([1, 2, 3], 1),
+            ([3, 2, 1], 1),
+            ([1, 2, 1, 2], 1),
+            ([1, 2, 1, 2], 2),
+            ([5, 5, 5, 5, 5], 2),
+            ([1, -1, 1, -1], 1),
+            ([0, 0, 0], 1),
+            ([4, 2, 2, 4, 3, 3, 3], 2),
+            ([10, 20, 30, 40], 5),
+            ([7, 8, 9, 7, 8, 9, 7], 2),
+            ([1, 2, 3, 4, 5, 1], 1),
+            ([2, 2, 2, 3, 3, 4], 0),
+            ([100, 200, 100, 300], 1),
+            ([1, 2, 3, 1, 2, 1, 2, 3], 3),
+        ]
+        for arr, n_val in test_inputs:
+            expected = oracle(arr, n_val)
+            actual = delete_nth_naive(list(arr), n_val)
+            self.assertEqual(expected, actual)
+
         self.assertListEqual(
             delete_nth([1, 1, 3, 3, 7, 2, 2, 2, 2], n=3), [1, 1, 3, 3, 7, 2, 2, 2]
         )

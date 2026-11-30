@@ -1,0 +1,442 @@
+{
+  "task": "R24-T053",
+  "module": "algorithms/array/delete_nth.py",
+  "python_version": "3.9.6",
+  "runner_command": "/Library/Developer/CommandLineTools/usr/bin/python3 -m unittest tests/test_array.py -k TestDeleteNth",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "cases_tested": 22,
+  "results": [
+    {
+      "array": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "n": 2,
+      "expected": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "n": 1,
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "n": 3,
+      "expected": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "array": [],
+      "n": 0,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "array": [],
+      "n": 5,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "array": [
+        1
+      ],
+      "n": 0,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "array": [
+        1
+      ],
+      "n": 1,
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 1,
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 2,
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 4,
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        3
+      ],
+      "n": 1,
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        3,
+        2,
+        1
+      ],
+      "n": 1,
+      "expected": [
+        3,
+        2,
+        1
+      ],
+      "actual": [
+        3,
+        2,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "n": 1,
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "n": 2,
+      "expected": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "n": 2,
+      "expected": [
+        5,
+        5
+      ],
+      "actual": [
+        5,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "n": 1,
+      "expected": [
+        1,
+        -1
+      ],
+      "actual": [
+        1,
+        -1
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        0,
+        0,
+        0
+      ],
+      "n": 1,
+      "expected": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        4,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3
+      ],
+      "n": 2,
+      "expected": [
+        4,
+        2,
+        2,
+        4,
+        3,
+        3
+      ],
+      "actual": [
+        4,
+        2,
+        2,
+        4,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "n": 5,
+      "expected": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "actual": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        7,
+        8,
+        9,
+        7,
+        8,
+        9,
+        7
+      ],
+      "n": 2,
+      "expected": [
+        7,
+        8,
+        9,
+        7,
+        8,
+        9
+      ],
+      "actual": [
+        7,
+        8,
+        9,
+        7,
+        8,
+        9
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1
+      ],
+      "n": 1,
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "array": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "n": 0,
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ]
+}
