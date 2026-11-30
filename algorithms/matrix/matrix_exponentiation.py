@@ -18,16 +18,40 @@ from __future__ import annotations
 def multiply(mat_a: list[list[int]], mat_b: list[list[int]]) -> list[list[int]]:
     """Multiply two square matrices.
 
+    The inner-product loop (line 40: ``result[i][j] += mat_a[i][k] * mat_b[k][j]``)
+    accumulates zero contributions whenever either operand cell is 0.
+    When every cell of a row or column is zero the corresponding output
+    cell remains 0 — this is the zero-row / zero-column "absent result"
+    branch that the failure-path tests below exercise.
+
     Args:
         mat_a: First square matrix (n x n).
         mat_b: Second square matrix (n x n).
 
     Returns:
-        Product matrix of mat_a and mat_b.
+        Product matrix of mat_a and mat_b (new object; inputs are not mutated).
 
     Examples:
+        Identity times any matrix returns the same matrix:
         >>> multiply([[1, 0], [0, 1]], [[2, 3], [4, 5]])
         [[2, 3], [4, 5]]
+
+        1×1 matrices (smallest supported size):
+        >>> multiply([[3]], [[7]])
+        [[21]]
+
+        Zero-containing matrix — first row is all zeros so the first row
+        of the result is also all zeros (the zero-contribution branch):
+        >>> multiply([[0, 0], [1, 1]], [[5, 6], [7, 8]])
+        [[0, 0], [12, 14]]
+
+        Zero matrix — every cell stays 0:
+        >>> multiply([[0, 0], [0, 0]], [[9, 8], [7, 6]])
+        [[0, 0], [0, 0]]
+
+        After the zero-matrix call, a normal call still succeeds:
+        >>> multiply([[2, 0], [0, 2]], [[1, 2], [3, 4]])
+        [[2, 4], [6, 8]]
     """
     size = len(mat_a)
     result = [[0] * size for _ in range(size)]

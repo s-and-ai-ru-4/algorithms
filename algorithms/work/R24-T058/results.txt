@@ -1,0 +1,18 @@
+R24-T058 check run  2026-11-30T18:28:02.894450
+Python 3.14.5  (/Library/Frameworks/Python.framework/Versions/3.14/bin/python3)
+
+[PASS] 1×1: multiply([[3]], [[7]]) → [[21]]
+       expected=[[21]]  actual=[[21]]
+[PASS] zero-row branch: first row of mat_a is [0,0] → first row of result is [0,0]
+       expected=[[0, 0], [12, 14]]  actual=[[0, 0], [12, 14]]
+[PASS] full-zero mat_a: every result cell stays 0
+       expected=[[0, 0], [0, 0]]  actual=[[0, 0], [0, 0]]
+[PASS] inputs not mutated: mat_a unchanged after call
+       expected=[[0, 0], [0, 0]]  actual=[[0, 0], [0, 0]]
+[PASS] inputs not mutated: mat_b unchanged after call
+       expected=[[9, 8], [7, 6]]  actual=[[9, 8], [7, 6]]
+[PASS] ordinary call after failure cases: 2I × [[1,2],[3,4]] → [[2,4],[6,8]]
+       expected=[[2, 4], [6, 8]]  actual=[[2, 4], [6, 8]]
+[PASS] identity×matrix: I₂ × [[2,3],[4,5]] → [[2,3],[4,5]]
+       expected=[[2, 3], [4, 5]]  actual=[[2, 3], [4, 5]]
+7 assertions, 0 failure(s).
