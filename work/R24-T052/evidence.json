@@ -1,0 +1,88 @@
+{
+  "task": "R24-T052",
+  "module": "algorithms/dynamic_programming/planting_trees.py",
+  "python_version": "3.9.6",
+  "runner_command": "/Library/Developer/CommandLineTools/usr/bin/python3 -m unittest tests/test_dynamic_programming.py -k TestPlantingTrees",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "boundary_cases": [
+    {
+      "description": "Anchor from task spec",
+      "trees": [
+        0,
+        1,
+        10,
+        10
+      ],
+      "length": 10,
+      "width": 1,
+      "expected": 2.414213562373095,
+      "actual": 2.414213562373095,
+      "category": "anchor",
+      "passed": true
+    },
+    {
+      "description": "Neighboring supported boundary input",
+      "trees": [
+        0,
+        0,
+        10,
+        10
+      ],
+      "length": 10,
+      "width": 1,
+      "expected": 2.0,
+      "actual": 2.0,
+      "category": "neighbor_boundary",
+      "passed": true
+    },
+    {
+      "description": "Zero width boundary",
+      "trees": [
+        0,
+        1,
+        10,
+        10
+      ],
+      "length": 10,
+      "width": 0,
+      "expected": 1.0,
+      "actual": 1.0,
+      "category": "boundary_zero_width",
+      "passed": true
+    },
+    {
+      "description": "Zero length boundary",
+      "trees": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "length": 0,
+      "width": 1,
+      "expected": 2.0,
+      "actual": 2.0,
+      "category": "boundary_zero_length",
+      "passed": true
+    },
+    {
+      "description": "Six-tree anchor",
+      "trees": [
+        0,
+        3,
+        5,
+        5,
+        6,
+        9
+      ],
+      "length": 10,
+      "width": 1,
+      "expected": 9.28538328578604,
+      "actual": 9.28538328578604,
+      "category": "interior_six_trees",
+      "passed": true
+    }
+  ]
+}

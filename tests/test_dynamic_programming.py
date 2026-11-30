@@ -262,6 +262,28 @@ class TestPlantingTrees(unittest.TestCase):
         # assert
         self.assertEqual(res, 9.28538328578604)
 
+    def test_planting_trees_boundaries(self):
+        """Boundary and neighbor checks for planting_trees (R24-T052)."""
+        # Executable anchor from task specification:
+        trees_anchor = [0, 1, 10, 10]
+        self.assertAlmostEqual(
+            2.414213562373095, planting_trees(trees_anchor, 10, 1), places=7
+        )
+        # Ensure caller input list is not mutated
+        self.assertEqual([0, 1, 10, 10], trees_anchor)
+
+        # Derived neighboring supported input: trees placed right at the ends [0, 0, 10, 10]
+        # Independently calculated: (0 staying at 0) + (0 moving to (0,1) -> dist 1.0)
+        # + (10 staying at 10) + (10 moving to (10,1) -> dist 1.0) = 2.0 exactly
+        self.assertAlmostEqual(2.0, planting_trees([0, 0, 10, 10], 10, 1), places=7)
+
+        # Boundary width = 0 (1D problem along the line)
+        self.assertAlmostEqual(1.0, planting_trees([0, 1, 10, 10], 10, 0), places=7)
+
+        # Boundary length = 0 (all targets at 0)
+        self.assertAlmostEqual(2.0, planting_trees([0, 0, 0, 0], 0, 1), places=7)
+
+
 
 class TestRegexMatching(unittest.TestCase):
     def test_none_0(self):

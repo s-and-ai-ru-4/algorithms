@@ -20,6 +20,21 @@ from math import sqrt
 def planting_trees(trees: list[int], length: int, width: int) -> float:
     """Compute the minimum distance to rearrange trees to valid positions.
 
+    Supported boundary behavior:
+        - Input domain: Requires an even number of trees ``len(trees) >= 4``
+          with non-negative ``length >= 0`` and non-negative ``width >= 0``.
+          Because ``n_pairs = int((len(trees) + 1) / 2)`` and spacing divides by
+          ``(n_pairs - 1)``, at least 4 trees (``n_pairs >= 2``) are required to avoid
+          division by zero.
+        - Trees array mutation: Preserved; caller's input list is not mutated.
+        - Exact bounds:
+          - Anchor input ``planting_trees([0, 1, 10, 10], 10, 1)`` evaluates to
+            ``2.414213562373095``.
+          - Neighboring supported boundary input ``planting_trees([0, 0, 10, 10], 10, 1)``
+            evaluates to ``2.0`` where pairs align directly at endpoints ``0`` and ``10``.
+          - Zero-width boundary ``planting_trees([0, 1, 10, 10], 10, 0)`` evaluates to ``1.0``.
+          - Zero-length boundary ``planting_trees([0, 0, 0, 0], 0, 1)`` evaluates to ``2.0``.
+
     Args:
         trees: Sorted list of current tree positions along the road.
         length: Length of the road.
@@ -31,6 +46,10 @@ def planting_trees(trees: list[int], length: int, width: int) -> float:
     Examples:
         >>> planting_trees([0, 1, 10, 10], 10, 1)
         2.414213562373095
+        >>> planting_trees([0, 0, 10, 10], 10, 1)
+        2.0
+        >>> planting_trees([0, 1, 10, 10], 10, 0)
+        1.0
     """
     trees = [0] + trees
 
