@@ -1,0 +1,52 @@
+{
+  "task": "R24-T050",
+  "module": "algorithms/graph/topological_sort_bfs.py",
+  "python_version": "3.9.6",
+  "runner_command": "/Library/Developer/CommandLineTools/usr/bin/python3 -m unittest tests/test_graph.py -k TestTopologicalSort",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK",
+  "mutation_analysis": {
+    "mutant_description": "Altering queue.popleft() (FIFO) to queue.pop() (LIFO stack)",
+    "differentiating_input": {
+      "vertices": 3,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "expected_output": [
+      0,
+      1,
+      2
+    ],
+    "original_output": [
+      0,
+      1,
+      2
+    ],
+    "original_passed": true,
+    "mutant_output": [
+      1,
+      0,
+      2
+    ],
+    "mutant_failed_as_expected": true
+  },
+  "secondary_mutant": {
+    "mutant_description": "Omitting in_degree[neighbor] -= 1 decrement",
+    "mutant_killed_by_regression": true
+  },
+  "invariants_verified": [
+    "Empty graph supported with 0 vertices returning []",
+    "Single vertex supported returning [0]",
+    "Vertex multiplicities and full permutation preserved",
+    "Source contract: caller input edge list is not mutated"
+  ]
+}

@@ -631,3 +631,32 @@ class TestTopologicalSort(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             topological_sort(vertices, edges)
+
+    def test_topological_sort_mutation_regression(self):
+        """Regression tests detecting plausible one-line mutation in topological_sort (R24-T050)."""
+        # 1. Linear graph [0 -> 1 -> 2]: Output order must be strictly [0, 1, 2]
+        self.assertEqual([0, 1, 2], topological_sort(3, [(0, 1), (1, 2)]))
+
+        # 2. Multi-root graph with join: 0 -> 2, 1 -> 2
+        # Queue initializes with [0, 1]. In BFS (FIFO via popleft), 0 is processed before 1,
+        # so output is [0, 1, 2]. If mutated to LIFO (pop()), output would be [1, 0, 2].
+        self.assertEqual([0, 1, 2], topological_sort(3, [(0, 2), (1, 2)]))
+
+        # 3. Two edges into same sink with reversed initial order
+        # Edges: 2 -> 0, 1 -> 0 with vertices 0, 1, 2.
+        # Initial roots with in_degree 0: 1, 2. Output is [1, 2, 0].
+        self.assertEqual([1, 2, 0], topological_sort(3, [(1, 0), (2, 0)]))
+
+        # 4. Smallest supported collection: 0 vertices, empty graph
+        self.assertEqual([], topological_sort(0, []))
+
+        # 5. Single vertex (size 1)
+        self.assertEqual([0], topological_sort(1, []))
+
+        # 6. Preserves vertex multiplicity (all vertices present, no duplicates)
+        edges_chain = [(0, 1), (1, 2), (2, 3)]
+        res = topological_sort(4, edges_chain)
+        self.assertEqual([0, 1, 2, 3], res)
+        # Ensure caller input list of edges is not mutated
+        self.assertEqual([(0, 1), (1, 2), (2, 3)], edges_chain)
+
