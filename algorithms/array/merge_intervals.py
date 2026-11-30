@@ -6,9 +6,14 @@ consolidated set.
 
 Reference: https://en.wikipedia.org/wiki/Interval_(mathematics)
 
-Complexity:
-    Time:  O(n log n) due to sorting
-    Space: O(n)
+Complexity (n = number of input intervals):
+    Time:  O(n log n) — dominated by the sort step; the linear scan
+           that follows is O(n).  Worst-case occurs when no intervals
+           overlap (output size = n); best-case when all intervals
+           overlap (output size = 1).  Both remain O(n log n) due to
+           sorting.
+    Space: O(n) for the output list.  merge_intervals() modifies the
+           input list in-place; Interval.merge() is non-destructive.
 """
 
 from __future__ import annotations
