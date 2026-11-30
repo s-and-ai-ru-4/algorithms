@@ -306,6 +306,37 @@ class TestTsp(unittest.TestCase):
         ]
         self.assertEqual(tsp(dist), 6)
 
+    def test_5_cities_derived(self):
+        """R24-T049: neighbouring derived input, expected output independently verified.
+
+        dist[i][j] chosen so optimal tour 0->1->2->3->4->0 costs 20:
+            dist[0][1]=2, dist[1][2]=6, dist[2][3]=5, dist[3][4]=3, dist[4][0]=4
+            => 2 + 6 + 5 + 3 + 4 = 20
+        Verified exhaustively: all (5-1)! = 24 permutations checked; 20 is minimum.
+        """
+        dist = [
+            [0, 2, 9, 10, 4],
+            [2, 0, 6, 4, 8],
+            [9, 6, 0, 5, 7],
+            [10, 4, 5, 0, 3],
+            [4, 8, 7, 3, 0],
+        ]
+        self.assertEqual(tsp(dist), 20)
+
+    def test_input_not_mutated(self):
+        """tsp must not mutate its input distance matrix."""
+        dist = [
+            [0, 10, 15, 20],
+            [10, 0, 35, 25],
+            [15, 35, 0, 30],
+            [20, 25, 30, 0],
+        ]
+        import copy
+
+        original = copy.deepcopy(dist)
+        tsp(dist)
+        self.assertEqual(dist, original)
+
 
 class TestCountPathsDp(unittest.TestCase):
     def test_3x7(self):

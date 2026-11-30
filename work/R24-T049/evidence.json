@@ -1,0 +1,106 @@
+{
+  "task": "R24-T049",
+  "student": "Rakshit Malik (2601010280)",
+  "module": "algorithms/dynamic_programming/bitmask.py",
+  "function": "tsp",
+  "public_inputs": "dist: list[list[float]] \u2014 n\u00d7n distance matrix",
+  "return_type": "float \u2014 minimum Hamiltonian-cycle cost",
+  "mutation_behavior": "Returns new float; does not mutate dist",
+  "external_dependencies": "None \u2014 pure function; no I/O, randomness, network or time",
+  "mocked_external_io": [
+    "socket.socket",
+    "urllib.request.urlopen"
+  ],
+  "python_version": "3.14.7",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python -m pytest tests/test_community_algorithms.py -k TestTsp -v",
+  "pytest_returncode": 0,
+  "test_count": 4,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/rakshitmalik/Desktop/SNAI Asses/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 72 items / 68 deselected / 4 selected\n\ntests/test_community_algorithms.py::TestTsp::test_3_cities PASSED        [ 25%]\ntests/test_community_algorithms.py::TestTsp::test_4_cities PASSED        [ 50%]\ntests/test_community_algorithms.py::TestTsp::test_5_cities_derived PASSED [ 75%]\ntests/test_community_algorithms.py::TestTsp::test_input_not_mutated PASSED [100%]\n\n======================= 4 passed, 68 deselected in 0.07s =======================",
+  "correctness_results": [
+    {
+      "label": "fixture: tsp(4-city docstring example)",
+      "input_n": 4,
+      "expected": 80,
+      "actual": 80,
+      "passed": true
+    },
+    {
+      "label": "derived neighbour: tsp(5-city, optimal tour 0\u21921\u21922\u21923\u21924\u21920)",
+      "derivation": "tour 0\u21921\u21922\u21923\u21924\u21920: dist[0][1]+dist[1][2]+dist[2][3]+dist[3][4]+dist[4][0] = 2+6+5+3+4 = 20; verified exhaustively over (5-1)!=24 tours.",
+      "input_n": 5,
+      "expected": 20,
+      "actual": 20,
+      "passed": true
+    },
+    {
+      "label": "tsp(3-city)",
+      "input_n": 3,
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "label": "idempotency + input isolation: tsp(4-city-A) called again",
+      "expected": 80,
+      "actual": 80,
+      "input_mutated": false,
+      "passed": true
+    }
+  ],
+  "scaling_experiment": {
+    "input_size_variable": "n = len(dist) = number of cities",
+    "complexity_claim": "Time O(2^n * n^2), Space O(2^n * n) [from module docstring]",
+    "distinguishing_note": "Only the bare tsp() call is timed. Matrix construction, imports and correctness checks are outside the timed interval.",
+    "seed": 42,
+    "reps_per_size": 5,
+    "sizes": [
+      {
+        "n": 6,
+        "theoretical_states": 384,
+        "theoretical_ops_factor": "2^6 * 6^2 = 2304",
+        "reps": 5,
+        "median_us": 25.5,
+        "min_us": 24.666,
+        "max_us": 28.208,
+        "all_reps_correct": true
+      },
+      {
+        "n": 8,
+        "theoretical_states": 2048,
+        "theoretical_ops_factor": "2^8 * 8^2 = 16384",
+        "reps": 5,
+        "median_us": 198.5,
+        "min_us": 197.0,
+        "max_us": 262.333,
+        "all_reps_correct": true
+      },
+      {
+        "n": 10,
+        "theoretical_states": 10240,
+        "theoretical_ops_factor": "2^10 * 10^2 = 102400",
+        "reps": 5,
+        "median_us": 1433.459,
+        "min_us": 1373.041,
+        "max_us": 2425.75,
+        "all_reps_correct": true
+      }
+    ],
+    "consecutive_ratios": [
+      {
+        "n1": 6,
+        "n2": 8,
+        "observed_ratio": 7.78,
+        "theoretical_factor_O2n_n2": 7.11,
+        "note": "Observed ratio reflects wall-clock overhead (Python interpreter, memoisation hit rate). No pass/fail threshold."
+      },
+      {
+        "n1": 8,
+        "n2": 10,
+        "observed_ratio": 7.22,
+        "theoretical_factor_O2n_n2": 6.25,
+        "note": "Observed ratio reflects wall-clock overhead (Python interpreter, memoisation hit rate). No pass/fail threshold."
+      }
+    ]
+  }
+}
