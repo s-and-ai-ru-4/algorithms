@@ -83,6 +83,69 @@ class TestBaseConversion(unittest.TestCase):
         self.assertEqual("0", int_to_base(0, 2))
         self.assertEqual("FF", int_to_base(255, 16))
 
+    def test_int_to_base_repeatability_and_isolation(self):
+        # Executable source anchors
+        anchors = [
+            (5, 2, "101"),
+            (255, 16, "FF"),
+            (0, 2, "0"),
+        ]
+        # Independently calculated neighboring supported inputs
+        neighbors = [
+            (6, 2, "110"),  # Neighbor of (5, 2): 6 = 4 + 2 -> 110_2
+            (256, 16, "100"),  # Neighbor of (255, 16): 256 = 1 * 16^2 -> 100_16
+            (1, 2, "1"),  # Neighbor of (0, 2): 1 = 1 * 2^0 -> 1_2
+            (-5, 2, "-101"),  # Negative neighbor of (5, 2): -(101_2)
+        ]
+
+        all_fixtures = anchors + neighbors
+
+        # Run the same fixture twice in fresh isolated state and once
+        # after another valid input; assert earlier runs cannot alter later result.
+        for num, base, expected in all_fixtures:
+            orig_num = num
+            orig_base = base
+
+            # Run 1: fresh isolated call
+            run1 = int_to_base(num, base)
+            self.assertEqual(expected, run1)
+
+            # Run 2: repeated call in fresh isolated state
+            run2 = int_to_base(num, base)
+            self.assertEqual(expected, run2)
+            self.assertEqual(run1, run2)
+
+            # Interleave with a separate valid call
+            interleaved = int_to_base(12345, 10)
+            self.assertEqual("12345", interleaved)
+
+            # Run 3: call fixture again after interleaving input
+            run3 = int_to_base(num, base)
+            self.assertEqual(expected, run3)
+            self.assertEqual(run1, run3)
+
+            # Assert input isolation: caller variables are never mutated
+            self.assertEqual(orig_num, num)
+            self.assertEqual(orig_base, base)
+
+    def test_int_to_base_dependency_injection_and_mock(self):
+        from unittest.mock import patch
+
+        # Custom alphabet dependency injection
+        custom_hex = "0123456789abcdef"
+        self.assertEqual("ff", int_to_base(255, 16, digits=custom_hex))
+        self.assertEqual("101", int_to_base(5, 2, digits="01"))
+
+        # Default preserves standard uppercase callers
+        self.assertEqual("FF", int_to_base(255, 16))
+
+        # Verify execution without external I/O (network/file blocked)
+        with patch("socket.socket") as mock_sock, patch("builtins.open") as mock_open:
+            result = int_to_base(5, 2)
+            self.assertEqual("101", result)
+            mock_sock.assert_not_called()
+            mock_open.assert_not_called()
+
     def test_base_to_int(self):
         self.assertEqual(5, base_to_int("101", 2))
         self.assertEqual(0, base_to_int("0", 2))

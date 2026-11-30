@@ -16,12 +16,23 @@ from __future__ import annotations
 import string
 
 
-def int_to_base(num: int, base: int) -> str:
+def int_to_base(num: int, base: int, digits: str | None = None) -> str:
     """Convert a base-10 integer to a string in the given base.
+
+    Pure function behavior and dependency control:
+        - The function is pure and deterministic with no hidden or mutable state.
+        - Has no external I/O, network, clock, or randomness dependencies.
+        - Repeated calls with identical inputs yield identical outputs (idempotent).
+        - Caller arguments are not mutated (input isolation).
+        - Optional ``digits`` parameter provides a dependency injection seam for
+          custom digit encodings, defaulting to ``None`` (preserving standard
+          ``string.digits + string.ascii_uppercase`` for existing callers).
 
     Args:
         num: The integer to convert.
         base: The target base (2-36).
+        digits: Optional digit mapping sequence. Defaults to None
+            (standard 0-9 followed by A-Z).
 
     Returns:
         String representation of num in the given base.
@@ -40,7 +51,7 @@ def int_to_base(num: int, base: int) -> str:
     if num < 0:
         is_negative = True
         num *= -1
-    digit = string.digits + string.ascii_uppercase
+    digit = digits if digits is not None else (string.digits + string.ascii_uppercase)
     res = ""
     while num > 0:
         res += digit[num % base]

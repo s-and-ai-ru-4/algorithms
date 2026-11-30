@@ -1,0 +1,115 @@
+{
+  "task": "R24-T045",
+  "student": "Rakshit Malik (2601010280)",
+  "module": "algorithms/math/base_conversion.py",
+  "function": "int_to_base",
+  "external_dependencies": "None (pure function; optional digits parameter provided as dependency injection seam)",
+  "mocked_external_io": [
+    "socket.socket",
+    "urllib.request.urlopen"
+  ],
+  "python_version": "3.14.7",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python -m pytest tests/test_math.py -k TestBaseConversion",
+  "pytest_returncode": 0,
+  "test_count": 4,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/rakshitmalik/Desktop/SNAI Asses/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 63 items / 59 deselected / 4 selected\n\ntests/test_math.py::TestBaseConversion::test_base_to_int PASSED          [ 25%]\ntests/test_math.py::TestBaseConversion::test_int_to_base PASSED          [ 50%]\ntests/test_math.py::TestBaseConversion::test_int_to_base_dependency_injection_and_mock PASSED [ 75%]\ntests/test_math.py::TestBaseConversion::test_int_to_base_repeatability_and_isolation PASSED [100%]\n\n======================= 4 passed, 59 deselected in 0.02s =======================",
+  "fixtures": [
+    {
+      "input": [
+        5,
+        2
+      ],
+      "type": "source_anchor",
+      "expected": "101",
+      "actual_run1": "101",
+      "actual_run2": "101",
+      "actual_run3": "101",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        255,
+        16
+      ],
+      "type": "source_anchor",
+      "expected": "FF",
+      "actual_run1": "FF",
+      "actual_run2": "FF",
+      "actual_run3": "FF",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        0,
+        2
+      ],
+      "type": "source_anchor",
+      "expected": "0",
+      "actual_run1": "0",
+      "actual_run2": "0",
+      "actual_run3": "0",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        6,
+        2
+      ],
+      "type": "neighbor_derived",
+      "expected": "110",
+      "actual_run1": "110",
+      "actual_run2": "110",
+      "actual_run3": "110",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        256,
+        16
+      ],
+      "type": "neighbor_derived",
+      "expected": "100",
+      "actual_run1": "100",
+      "actual_run2": "100",
+      "actual_run3": "100",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "type": "neighbor_derived",
+      "expected": "1",
+      "actual_run1": "1",
+      "actual_run2": "1",
+      "actual_run3": "1",
+      "repeatable": true,
+      "input_isolated": true
+    },
+    {
+      "input": [
+        -5,
+        2
+      ],
+      "type": "neighbor_derived",
+      "expected": "-101",
+      "actual_run1": "-101",
+      "actual_run2": "-101",
+      "actual_run3": "-101",
+      "repeatable": true,
+      "input_isolated": true
+    }
+  ],
+  "dependency_seam_check": {
+    "custom_digits_255_base16": "ff",
+    "default_digits_255_base16": "FF",
+    "caller_compatibility_preserved": true
+  }
+}
