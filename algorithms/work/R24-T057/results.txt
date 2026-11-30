@@ -1,0 +1,21 @@
+R24-T057 check run  2026-11-30T18:23:40.754772
+Python 3.14.5  (/Library/Frameworks/Python.framework/Versions/3.14/bin/python3)
+
+[PASS] fixture: 10-element list, 20% trim → 5.5
+       input=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  percentage=20
+       expected=5.5  actual=5.5
+[PASS] neighbouring: 11-element list, 20% trim → 6.0
+       input=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  percentage=20
+       expected=6.0  actual=6.0
+[PASS] zero trim: mean of unsorted [5,1,4,2,3] → 3.0
+       input=[5, 1, 4, 2, 3]  percentage=0
+       expected=3.0  actual=3.0
+[PASS] zero trim: 3-element list → plain mean 20.0
+       input=[10, 20, 30]  percentage=0
+       expected=20.0  actual=20.0
+[PASS] zero trim: 2-element list → plain mean 50.5
+       input=[1, 100]  percentage=0
+       expected=50.5  actual=50.5
+[PASS] side-effect: input list is sorted in-place → [1, 2, 3, 4, 5]
+
+6 assertions, 0 failure(s).
