@@ -17,6 +17,12 @@ from __future__ import annotations
 def fizzbuzz(number: int) -> list[int | str]:
     """Generate FizzBuzz sequence from 1 to number.
 
+    Failure behavior:
+        - When ``number is None``, raises ``TypeError("n cannot be None")``.
+        - When ``number < 1`` (smallest reaching input: ``0``),
+          raises ``ValueError("n cannot be less than one")``.
+        - Caller-owned state is preserved; subsequent valid calls succeed normally.
+
     Args:
         number: The upper bound of the sequence (inclusive).
 
@@ -32,10 +38,10 @@ def fizzbuzz(number: int) -> list[int | str]:
         >>> fizzbuzz(5)
         [1, 2, 'Fizz', 4, 'Buzz']
     """
-    if number < 1:
-        raise ValueError("n cannot be less than one")
     if number is None:
         raise TypeError("n cannot be None")
+    if number < 1:
+        raise ValueError("n cannot be less than one")
 
     result: list[int | str] = []
     for value in range(1, number + 1):

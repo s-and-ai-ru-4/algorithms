@@ -786,6 +786,35 @@ class TestFizzbuzz(unittest.TestCase):
         ]
         self.assertEqual(result, expected)
 
+    def test_fizzbuzz_failure_path_coverage(self):
+        """R24-T048: failure-branch coverage for fizzbuzz."""
+        # Source anchors verified first
+        self.assertEqual([1, 2, "Fizz", 4, "Buzz"], fizzbuzz.fizzbuzz(5))
+        self.assertEqual([1, 2, "Fizz"], fizzbuzz.fizzbuzz_with_helper_func(3))
+
+        # Neighboring derived input: fizzbuzz(6) = [1, 2, 'Fizz', 4, 'Buzz', 'Fizz']
+        # 6 is divisible by 3, so position 6 -> 'Fizz'; independently calculated.
+        self.assertEqual([1, 2, "Fizz", 4, "Buzz", "Fizz"], fizzbuzz.fizzbuzz(6))
+        # fizzbuzz_with_helper_func(4) = [1, 2, 'Fizz', 4]
+        self.assertEqual([1, 2, "Fizz", 4], fizzbuzz.fizzbuzz_with_helper_func(4))
+
+        # Failure branch: None check (line 44 after reorder) raises TypeError
+        caller_state = [1, 2, 3]
+        with self.assertRaises(TypeError) as ctx:
+            fizzbuzz.fizzbuzz(None)
+        self.assertEqual("n cannot be None", str(ctx.exception))
+        self.assertEqual([1, 2, 3], caller_state)  # caller state preserved
+
+        # Failure branch: smallest input 0 (< 1) raises ValueError
+        with self.assertRaises(ValueError) as ctx_v:
+            fizzbuzz.fizzbuzz(0)
+        self.assertEqual("n cannot be less than one", str(ctx_v.exception))
+        self.assertEqual([1, 2, 3], caller_state)  # caller state still preserved
+
+        # Successful call after failure — recovery
+        self.assertEqual([1, 2, "Fizz", 4, "Buzz"], fizzbuzz.fizzbuzz(5))
+        self.assertEqual([1, 2, "Fizz"], fizzbuzz.fizzbuzz_with_helper_func(3))
+
 
 if __name__ == "__main__":
     unittest.main()

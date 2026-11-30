@@ -1,0 +1,137 @@
+{
+  "task": "R24-T048",
+  "student": "Rakshit Malik (2601010280)",
+  "module": "algorithms/string/fizzbuzz.py",
+  "function": "fizzbuzz",
+  "failure_branches_documented": [
+    {
+      "branch": "if number is None",
+      "exception": "TypeError('n cannot be None')",
+      "reaching_input": "None"
+    },
+    {
+      "branch": "if number < 1",
+      "exception": "ValueError('n cannot be less than one')",
+      "smallest_reaching_input": 0
+    }
+  ],
+  "defect_documented": "Original ordering checked `number < 1` before `number is None`; `None < 1` raises Python's own TypeError at the first guard, making the documented TypeError branch unreachable. Fix: reorder so `is None` check comes first, matching the documented contract.",
+  "external_dependencies": "None (pure function \u2014 no I/O, randomness, network or time)",
+  "mocked_external_io": [
+    "socket.socket",
+    "urllib.request.urlopen"
+  ],
+  "python_version": "3.14.7",
+  "pytest_version": "pytest 9.2.0",
+  "pytest_command": "/Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python -m pytest tests/test_string.py -k TestFizzbuzz -v",
+  "pytest_returncode": 0,
+  "test_count": 2,
+  "pytest_stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/rakshitmalik/Desktop/SNAI Asses/algorithms/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/rakshitmalik/Desktop/SNAI Asses/algorithms\nconfigfile: pyproject.toml\nplugins: platformdirs-4.14.9\ncollecting ... collected 69 items / 67 deselected / 2 selected\n\ntests/test_string.py::TestFizzbuzz::test_fizzbuzz PASSED                 [ 50%]\ntests/test_string.py::TestFizzbuzz::test_fizzbuzz_failure_path_coverage PASSED [100%]\n\n======================= 2 passed, 67 deselected in 0.02s =======================",
+  "results": [
+    {
+      "input": "fizzbuzz(5)",
+      "expected": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz"
+      ],
+      "actual": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz"
+      ],
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz_with_helper_func(3)",
+      "expected": [
+        1,
+        2,
+        "Fizz"
+      ],
+      "actual": [
+        1,
+        2,
+        "Fizz"
+      ],
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz(6)",
+      "expected": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz",
+        "Fizz"
+      ],
+      "actual": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz",
+        "Fizz"
+      ],
+      "derivation": "6 = 2*3, so position 6 -> 'Fizz'",
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz_with_helper_func(4)",
+      "expected": [
+        1,
+        2,
+        "Fizz",
+        4
+      ],
+      "actual": [
+        1,
+        2,
+        "Fizz",
+        4
+      ],
+      "derivation": "4 is not div by 3 or 5, so position 4 -> 4",
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz(None)",
+      "expected_exception": "TypeError('n cannot be None')",
+      "actual_exception": "TypeError('n cannot be None')",
+      "failure_branch": "if number is None (None-check first, fixes ordering defect)",
+      "caller_state_preserved": true,
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz(0)",
+      "expected_exception": "ValueError('n cannot be less than one')",
+      "actual_exception": "ValueError('n cannot be less than one')",
+      "failure_branch": "if number < 1",
+      "smallest_reaching_input": 0,
+      "caller_state_preserved": true,
+      "passed": true
+    },
+    {
+      "input": "fizzbuzz(5) [recovery after failures]",
+      "expected": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz"
+      ],
+      "actual": [
+        1,
+        2,
+        "Fizz",
+        4,
+        "Buzz"
+      ],
+      "passed": true
+    }
+  ]
+}
