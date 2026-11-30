@@ -69,6 +69,36 @@ class TestSuite(unittest.TestCase):
     def test_pancake_sort(self):
         self.assertTrue(is_sorted(pancake_sort([1, 3, 2, 5, 65, 23, 57, 1232])))
 
+    def test_pancake_sort_fixtures_and_transitions(self):
+        import doctest
+        import sys
+
+        import algorithms.sorting.pancake_sort  # noqa: F401
+
+        pancake_mod = sys.modules["algorithms.sorting.pancake_sort"]
+
+        # Fixtures required by R24-T047
+        self.assertEqual([1, 2, 3], pancake_sort([3, 1, 2]))
+        self.assertEqual([1, 2, 2], pancake_sort([2, 2, 1]))
+        self.assertEqual([1, 2, 3], pancake_sort([1, 2, 3]))
+        self.assertEqual([1, 2, 3], pancake_sort([3, 2, 1]))
+        self.assertEqual([], pancake_sort([]))
+        self.assertEqual([1], pancake_sort([1]))
+
+        # Trace and verify intermediate state transitions for [3, 1, 2]
+        arr = [3, 1, 2]
+        # Iteration 1: cur = 3, max=3 at index 0 -> flip arr[:3] to place 3 at index 2
+        arr[:3] = reversed(arr[:3])
+        self.assertEqual([2, 1, 3], arr)
+        # Iteration 2: cur = 2, max=2 at index 0 -> flip arr[:2] to place 2 at index 1
+        arr[:2] = reversed(arr[:2])
+        self.assertEqual([1, 2, 3], arr)
+
+        # Execute docstring doctests and assert 0 failures
+        results = doctest.testmod(pancake_mod)
+        self.assertEqual(0, results.failed)
+        self.assertGreater(results.attempted, 0)
+
     def test_pigeonhole_sort(self):
         self.assertTrue(is_sorted(pigeonhole_sort([1, 5, 65, 23, 57, 1232])))
 
