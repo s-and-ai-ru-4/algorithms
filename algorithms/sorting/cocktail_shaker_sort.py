@@ -17,15 +17,30 @@ from __future__ import annotations
 def cocktail_shaker_sort(array: list[int]) -> list[int]:
     """Sort an array in ascending order using cocktail shaker sort.
 
+    Sorts in-place and returns the same list object.  The forward pass
+    (``for i in range(1, n)``) must inspect every adjacent pair up to
+    index n-1; shrinking that bound to ``n - 1`` leaves the last pair
+    unswapped on inputs such as ``[2, 2, 1]`` (a ``>=``-like boundary
+    mutation is the classic one-line mistake the regression tests
+    below protect against).
+
     Args:
         array: List of integers to sort.
 
     Returns:
-        A sorted list.
+        The same list, sorted in ascending order.
 
     Examples:
         >>> cocktail_shaker_sort([3, 1, 2])
         [1, 2, 3]
+        >>> cocktail_shaker_sort([2, 2, 1])
+        [1, 2, 2]
+        >>> cocktail_shaker_sort([3, 2, 1])
+        [1, 2, 3]
+        >>> cocktail_shaker_sort([1, 2, 3])
+        [1, 2, 3]
+        >>> cocktail_shaker_sort([1])
+        [1]
     """
     n = len(array)
     swapped = True
