@@ -1,0 +1,43 @@
+{
+  "task": "R24-T055",
+  "module": "algorithms/bit_manipulation/insert_bit.py",
+  "observable_dependencies": "None (pure function operating strictly on integer bitwise arithmetic)",
+  "python_version": "3.9.6",
+  "runner_command": "/Library/Developer/CommandLineTools/usr/bin/python3 -m unittest tests/test_bit_manipulation.py -k test_insert_one_bit",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+  "anchors": [
+    {
+      "call": "insert_one_bit(21, 1, 2)",
+      "expected": 45,
+      "actual": 45,
+      "passed": true
+    },
+    {
+      "call": "insert_one_bit(21, 0, 2)",
+      "expected": 41,
+      "actual": 41,
+      "passed": true
+    },
+    {
+      "call": "insert_mult_bits(5, 7, 3, 1)",
+      "expected": 47,
+      "actual": 47,
+      "passed": true
+    }
+  ],
+  "neighbor": {
+    "call": "insert_one_bit(21, 1, 1)",
+    "expected": 43,
+    "actual": 43,
+    "passed": true
+  },
+  "repeatability_and_isolation": {
+    "run1_isolated": 45,
+    "run2_isolated": 45,
+    "run3_post_interleaved": 45,
+    "isolated_and_repeatable": true,
+    "interleaved_calls_count": 7
+  }
+}

@@ -258,6 +258,43 @@ class TestSuite(unittest.TestCase):
         self.assertEqual(53, insert_one_bit(21, 1, 5))
         self.assertEqual(43, insert_one_bit(21, 1, 0))
 
+    def test_insert_one_bit_repeatability_and_isolation(self):
+        """Repeatability, isolation, and absence of external state for insert_one_bit (R24-T055)."""
+        # Anchors from issue:
+        # insert_one_bit(21, 1, 2) -> 45
+        # insert_one_bit(21, 0, 2) -> 41
+        # insert_mult_bits(5, 7, 3, 1) -> 47
+        self.assertEqual(45, insert_one_bit(21, 1, 2))
+        self.assertEqual(41, insert_one_bit(21, 0, 2))
+        self.assertEqual(47, insert_mult_bits(5, 7, 3, 1))
+
+        # Neighboring supported input:
+        # insert_one_bit(21, 1, 1):
+        # 21 in binary: 10101_2.
+        # lower 1 bit (pos 0): 1_2
+        # inserted bit at pos 1: 1_2
+        # upper bits shifted left by 1: 1010_2 << 2 = 101000_2 (40)
+        # combined: 40 | 2 | 1 = 43 (binary 101011_2)
+        # Expected: 43
+        self.assertEqual(43, insert_one_bit(21, 1, 1))
+
+        # Step 3 requirement: Run the same fixture twice in fresh state and once after another valid input;
+        # assert earlier runs cannot alter later results.
+        first_run = insert_one_bit(21, 1, 2)
+        second_run = insert_one_bit(21, 1, 2)
+        self.assertEqual(45, first_run)
+        self.assertEqual(first_run, second_run)
+
+        # Interleaved calls with different inputs (state isolation):
+        insert_one_bit(999, 0, 4)
+        insert_mult_bits(5, 7, 3, 1)
+        insert_one_bit(0, 1, 0)
+
+        # Re-run the fixture after interleaved operations:
+        third_run = insert_one_bit(21, 1, 2)
+        self.assertEqual(45, third_run)
+
+
     def test_insert_mult_bits(self):
         """
         Input: num = 101 (5)
