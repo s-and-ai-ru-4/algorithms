@@ -21,17 +21,37 @@ since a node can be a descendant of itself according to the LCA definition.
 """
 
 
-def lowest_common_ancestor(root, p, q):
-    """
-    :type root: Node
-    :type p: Node
-    :type q: Node
-    :rtype: Node
+from __future__ import annotations
+
+from algorithms.tree.tree import TreeNode
+
+
+def lowest_common_ancestor(
+    root: TreeNode | None, p: TreeNode, q: TreeNode
+) -> TreeNode | None:
+    """Find the lowest common ancestor of two nodes in a BST.
+
+    Refactored directional branching:
+        Clarified the subtree traversal decision by replacing non-monotonic chained
+        comparisons with explicit directional conjunctions:
+        - Both targets strictly greater than root.val -> traverse right.
+        - Both targets strictly smaller than root.val -> traverse left.
+        - Otherwise, p and q split across root (or one equals root.val), so root
+          is the lowest common ancestor.
+
+    Args:
+        root: The root of the binary search tree.
+        p: The first target node.
+        q: The second target node.
+
+    Returns:
+        The lowest common ancestor node, or None if root is None.
     """
     while root:
-        if p.val > root.val < q.val:
+        if p.val > root.val and q.val > root.val:
             root = root.right
-        elif p.val < root.val > q.val:
+        elif p.val < root.val and q.val < root.val:
             root = root.left
         else:
             return root
+    return None

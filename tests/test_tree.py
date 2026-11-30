@@ -3,9 +3,11 @@ import unittest
 from algorithms.data_structures.b_tree import BTree
 from algorithms.data_structures.fenwick_tree import Fenwick_Tree
 from algorithms.tree import construct_tree_postorder_preorder as ctpp
+from algorithms.tree.bst_lowest_common_ancestor import lowest_common_ancestor
 from algorithms.tree.traversal_inorder import inorder, inorder_rec
 from algorithms.tree.traversal_postorder import postorder, postorder_rec
 from algorithms.tree.traversal_preorder import preorder, preorder_rec
+from algorithms.tree.tree import TreeNode
 
 
 class Node:
@@ -167,6 +169,82 @@ class TestFenwickTree(unittest.TestCase):
         freq[2] += 11
         ft.update_bit(bit_tree, 2, 11)
         self.assertEqual(23, ft.get_sum(bit_tree, 4))
+
+
+class TestBstLowestCommonAncestor(unittest.TestCase):
+    """Test suite for lowest_common_ancestor in a BST."""
+
+    def setUp(self):
+        # Build BST fixture with keys 4, 2, 6, 1, 3, 5, 7:
+        #         4
+        #       /   \
+        #      2     6
+        #     / \   / \
+        #    1   3 5   7
+        self.n1 = TreeNode(1)
+        self.n3 = TreeNode(3)
+        self.n5 = TreeNode(5)
+        self.n7 = TreeNode(7)
+        self.n2 = TreeNode(2, left=self.n1, right=self.n3)
+        self.n6 = TreeNode(6, left=self.n5, right=self.n7)
+        self.root = TreeNode(4, left=self.n2, right=self.n6)
+
+    def test_lca_exercised_at_root(self):
+        # Nodes in opposite subtrees split at root
+        res_cross = lowest_common_ancestor(self.root, self.n1, self.n7)
+        self.assertEqual(self.root, res_cross)
+        self.assertEqual(4, res_cross.val)
+
+        res_inner = lowest_common_ancestor(self.root, self.n2, self.n6)
+        self.assertEqual(self.root, res_inner)
+        self.assertEqual(4, res_inner.val)
+
+        # Cross-subtree leaves split at root
+        res_leaves = lowest_common_ancestor(self.root, self.n3, self.n5)
+        self.assertEqual(self.root, res_leaves)
+        self.assertEqual(4, res_leaves.val)
+
+        # Root itself as one of the nodes
+        res_root = lowest_common_ancestor(self.root, self.root, self.n5)
+        self.assertEqual(self.root, res_root)
+        self.assertEqual(4, res_root.val)
+
+    def test_lca_exercised_at_leaf(self):
+        # Leaf with itself (node is descendant of itself)
+        res_leaf1 = lowest_common_ancestor(self.root, self.n1, self.n1)
+        self.assertEqual(self.n1, res_leaf1)
+        self.assertEqual(1, res_leaf1.val)
+
+        res_leaf7 = lowest_common_ancestor(self.root, self.n7, self.n7)
+        self.assertEqual(self.n7, res_leaf7)
+        self.assertEqual(7, res_leaf7.val)
+
+        res_leaf3 = lowest_common_ancestor(self.root, self.n3, self.n3)
+        self.assertEqual(self.n3, res_leaf3)
+        self.assertEqual(3, res_leaf3.val)
+
+        res_leaf5 = lowest_common_ancestor(self.root, self.n5, self.n5)
+        self.assertEqual(self.n5, res_leaf5)
+        self.assertEqual(5, res_leaf5.val)
+
+    def test_lca_subtree_and_edge_cases(self):
+        # Sibling leaves under left child (2)
+        res_left = lowest_common_ancestor(self.root, self.n1, self.n3)
+        self.assertEqual(self.n2, res_left)
+        self.assertEqual(2, res_left.val)
+
+        # Sibling leaves under right child (6)
+        res_right = lowest_common_ancestor(self.root, self.n5, self.n7)
+        self.assertEqual(self.n6, res_right)
+        self.assertEqual(6, res_right.val)
+
+        # Parent and child
+        res_parent = lowest_common_ancestor(self.root, self.n2, self.n1)
+        self.assertEqual(self.n2, res_parent)
+        self.assertEqual(2, res_parent.val)
+
+        # Empty tree returns None
+        self.assertIsNone(lowest_common_ancestor(None, self.n1, self.n2))
 
 
 if __name__ == "__main__":
