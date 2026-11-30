@@ -1,0 +1,269 @@
+{
+  "task": "R24-T054",
+  "module": "algorithms/array/josephus.py",
+  "python_version": "3.9.6",
+  "runner_command": "/Library/Developer/CommandLineTools/usr/bin/python3 -m unittest tests/test_array.py -k TestJosephus",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.008s\n\nOK",
+  "total_property_cases_checked": 120,
+  "fixed_seed": 42,
+  "invariants_verified": [
+    "Output length equals input length",
+    "Output preserves input multiset / multiplicity exactly",
+    "Repeated runs with fresh identical input yield identical results",
+    "In-place list mutation contract (items.pop) respected"
+  ],
+  "anchor_case": {
+    "input": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "skip": 3,
+    "expected": [
+      3,
+      6,
+      9,
+      4,
+      8,
+      5,
+      2,
+      7,
+      1
+    ],
+    "actual": [
+      3,
+      6,
+      9,
+      4,
+      8,
+      5,
+      2,
+      7,
+      1
+    ],
+    "passed": true
+  },
+  "neighbor_case": {
+    "input": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "skip": 2,
+    "expected": [
+      2,
+      4,
+      1,
+      5,
+      3
+    ],
+    "actual": [
+      2,
+      4,
+      1,
+      5,
+      3
+    ],
+    "passed": true
+  },
+  "sample_property_cases": [
+    {
+      "case_id": 0,
+      "input_length": 21,
+      "skip": 2,
+      "items_sample": [
+        -94,
+        89,
+        -30,
+        -38,
+        -43
+      ],
+      "elimination_sample": [
+        89,
+        -38,
+        -65,
+        -74,
+        89
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 1,
+      "input_length": 1,
+      "skip": 9,
+      "items_sample": [
+        -50
+      ],
+      "elimination_sample": [
+        -50
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 2,
+      "input_length": 23,
+      "skip": 11,
+      "items_sample": [
+        79,
+        39,
+        7,
+        -44,
+        14
+      ],
+      "elimination_sample": [
+        78,
+        -76,
+        -60,
+        -9,
+        -13
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 3,
+      "input_length": 28,
+      "skip": 6,
+      "items_sample": [
+        54,
+        -33,
+        -89,
+        86,
+        17
+      ],
+      "elimination_sample": [
+        37,
+        60,
+        -83,
+        -80,
+        -33
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 4,
+      "input_length": 15,
+      "skip": 11,
+      "items_sample": [
+        -7,
+        -59,
+        -6,
+        -10,
+        -47
+      ],
+      "elimination_sample": [
+        -82,
+        -32,
+        -10,
+        -59,
+        -7
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 5,
+      "input_length": 24,
+      "skip": 4,
+      "items_sample": [
+        -59,
+        18,
+        -3,
+        -31,
+        63
+      ],
+      "elimination_sample": [
+        -31,
+        -44,
+        98,
+        -20,
+        -46
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 6,
+      "input_length": 21,
+      "skip": 8,
+      "items_sample": [
+        1,
+        64,
+        17,
+        -64,
+        -33
+      ],
+      "elimination_sample": [
+        90,
+        2,
+        17,
+        91,
+        26
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 7,
+      "input_length": 3,
+      "skip": 13,
+      "items_sample": [
+        -88,
+        -72,
+        -61
+      ],
+      "elimination_sample": [
+        -88,
+        -72,
+        -61
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 8,
+      "input_length": 21,
+      "skip": 3,
+      "items_sample": [
+        74,
+        8,
+        52,
+        -84,
+        -2
+      ],
+      "elimination_sample": [
+        52,
+        -3,
+        35,
+        -98,
+        -71
+      ],
+      "invariants_passed": true
+    },
+    {
+      "case_id": 9,
+      "input_length": 11,
+      "skip": 2,
+      "items_sample": [
+        -25,
+        11,
+        -60,
+        16,
+        -100
+      ],
+      "elimination_sample": [
+        11,
+        16,
+        84,
+        -33,
+        95
+      ],
+      "invariants_passed": true
+    }
+  ]
+}
