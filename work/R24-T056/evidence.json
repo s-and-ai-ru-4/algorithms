@@ -1,0 +1,23 @@
+{
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v tests/test_is_subtree.py",
+    "python_version": "Python 3.14.5",
+    "pytest_version": "pytest 9.2.0",
+    "inputs": [
+        "Same node: TreeNode(1)",
+        "Matching subtree: 5 with children 2 and 7",
+        "Same root value but different structure"
+    ],
+    "expected_results": [
+        true,
+        true,
+        false
+    ],
+    "actual_results": [
+        true,
+        true,
+        false
+    ],
+    "actual_test_count": 3,
+    "pytest_exit_code": 0,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/divyansh/algorithms/algorithms\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_is_subtree.py::TestIsSubtree::test_independent_matching_subtree PASSED [ 33%]\ntests/test_is_subtree.py::TestIsSubtree::test_matching_value_but_different_structure PASSED [ 66%]\ntests/test_is_subtree.py::TestIsSubtree::test_original_example_same_node PASSED [100%]\n\n============================== 3 passed in 0.02s ===============================\n"
+}
