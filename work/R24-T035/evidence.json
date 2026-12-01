@@ -1,0 +1,86 @@
+{
+  "task": "R24-T035",
+  "module": "algorithms/data_structures/b_tree.py",
+  "symbol": "Node",
+  "public_inputs": "Node() takes no arguments",
+  "mutation_behavior": "allocates fresh per-instance keys and children lists; no shared class/module state",
+  "external_dependencies": "none (no time, randomness, network, UI, or I/O)",
+  "checks": {
+    "anchors": [
+      {
+        "call": "Node().keys",
+        "expected": [],
+        "actual": []
+      },
+      {
+        "call": "BTree(2).root.keys",
+        "expected": [],
+        "actual": []
+      }
+    ],
+    "neighbor": {
+      "call": "BTree(3) after inserting [20, 10, 30]",
+      "expected_root_keys": [
+        10,
+        20,
+        30
+      ],
+      "actual_root_keys": [
+        10,
+        20,
+        30
+      ],
+      "expected_traverse": [
+        10,
+        20,
+        30
+      ],
+      "actual_traverse": [
+        10,
+        20,
+        30
+      ]
+    },
+    "isolated_runs": {
+      "run_1": {
+        "keys": [],
+        "children_count": 0,
+        "is_leaf": true,
+        "repr": "<id_node: []>"
+      },
+      "run_2": {
+        "keys": [],
+        "children_count": 0,
+        "is_leaf": true,
+        "repr": "<id_node: []>"
+      },
+      "intervening_mutation": {
+        "keys": [
+          7,
+          14
+        ],
+        "children_count": 1,
+        "is_leaf": false,
+        "repr": "<id_node: [7, 14]>"
+      },
+      "run_3_after_mutation": {
+        "keys": [],
+        "children_count": 0,
+        "is_leaf": true,
+        "repr": "<id_node: []>"
+      }
+    }
+  },
+  "native_tests": {
+    "command": "/Users/shanuvashistha/Desktop/algorithms/.venv/bin/python -m pytest tests/test_tree.py -k TestBTreeNodeDeterminism",
+    "returncode": 0,
+    "passed_count": 2
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "black": "26.10.1"
+  }
+}
