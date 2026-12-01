@@ -1,0 +1,58 @@
+{
+  "task": "R24-T036",
+  "module": "algorithms/common/tree_node.py",
+  "symbol": "TreeNode",
+  "clarified_state": "TreeNode.is_leaf (self.left is None and self.right is None)",
+  "public_inputs": {
+    "val": "int = 0",
+    "left": "TreeNode | None = None",
+    "right": "TreeNode | None = None"
+  },
+  "mutation_behavior": "mutable dataclass fields; no side effects in __init__ or is_leaf",
+  "external_dependencies": "none",
+  "checks": {
+    "anchors": [
+      {
+        "expr": "root.left.val",
+        "expected": 2,
+        "actual": 2
+      },
+      {
+        "expr": "root.right.val",
+        "expected": 3,
+        "actual": 3
+      }
+    ],
+    "neighbor": {
+      "expr": "TreeNode(1, TreeNode(2))",
+      "val": 1,
+      "left_val": 2,
+      "right": null,
+      "is_leaf": false
+    },
+    "refactored_operation": {
+      "name": "TreeNode.is_leaf",
+      "root_is_leaf": false,
+      "left_is_leaf": true,
+      "default_is_leaf": true
+    },
+    "dataclass_fields": [
+      "val",
+      "left",
+      "right"
+    ],
+    "repr": "TreeNode(val=1, left=TreeNode(val=2, left=None, right=None), right=TreeNode(val=3, left=None, right=None))"
+  },
+  "native_tests": {
+    "command": "/Users/shanuvashistha/Desktop/algorithms/.venv/bin/python -m pytest tests/test_tree.py -k TestCommonTreeNode",
+    "returncode": 0,
+    "passed_count": 2
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "black": "26.10.1"
+  }
+}
