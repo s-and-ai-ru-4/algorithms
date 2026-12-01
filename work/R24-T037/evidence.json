@@ -1,0 +1,137 @@
+{
+  "task": "R24-T037",
+  "module": "algorithms/sorting/bogo_sort.py",
+  "function": "bogo_sort",
+  "public_inputs": {
+    "array": "list[int]"
+  },
+  "mutation_behavior": "sorts array in place via random.shuffle and returns it",
+  "external_dependencies": "Python standard-library random.shuffle",
+  "checks": {
+    "doctest": {
+      "attempted": 8,
+      "failed": 0
+    },
+    "traced_states_seed_0": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "cases": [
+      {
+        "case": "unordered",
+        "input": [
+          3,
+          1,
+          2
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "actual": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "case": "duplicates",
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          2
+        ],
+        "actual": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "case": "already_ordered",
+        "input": [
+          1,
+          2,
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "actual": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "case": "reversed",
+        "input": [
+          3,
+          2,
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "actual": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "case": "smallest_empty",
+        "input": [],
+        "expected": [],
+        "actual": []
+      },
+      {
+        "case": "smallest_singleton",
+        "input": [
+          1
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1
+        ]
+      }
+    ]
+  },
+  "native_tests": {
+    "command": "/Users/shanuvashistha/Desktop/algorithms/.venv/bin/python -m pytest tests/test_sorting.py -k test_bogo_sort",
+    "returncode": 0,
+    "passed_count": 2
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "black": "26.10.1"
+  }
+}

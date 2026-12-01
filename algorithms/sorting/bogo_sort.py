@@ -17,17 +17,40 @@ import random
 
 
 def bogo_sort(array: list[int]) -> list[int]:
-    """Sort an array in ascending order using bogo sort.
+    """Sort an array in non-decreasing (ascending) order in place via bogo sort.
+
+    Repeatedly applies ``random.shuffle(array)`` while ``_is_sorted(array)``
+    is ``False``. The decisive state transition occurs when a shuffle lands on
+    a permutation where every adjacent pair satisfies ``array[i] <= array[i + 1]``,
+    flipping ``_is_sorted(array)`` to ``True`` and exiting the loop.
+
+    With ``random.seed(0)`` on ``[3, 1, 2]``:
+        - Initial state: ``[3, 1, 2]`` (``_is_sorted`` is ``False``; ``3 > 1``)
+        - Intermediate shuffle 1: ``[3, 2, 1]`` (still unsorted; ``3 > 2``)
+        - Shuffle 2 (decisive transition): ``[1, 2, 3]`` (``_is_sorted`` becomes
+          ``True``; loop terminates and returns ``array``)
 
     Args:
-        array: List of integers to sort.
+        array: List of integers to sort in place.
 
     Returns:
-        A sorted list.
+        The same list object, sorted in non-decreasing (ascending) order.
 
     Examples:
+        >>> import random
+        >>> random.seed(0)
         >>> bogo_sort([3, 1, 2])
         [1, 2, 3]
+        >>> bogo_sort([2, 2, 1])
+        [1, 2, 2]
+        >>> bogo_sort([1, 2, 3])
+        [1, 2, 3]
+        >>> bogo_sort([3, 2, 1])
+        [1, 2, 3]
+        >>> bogo_sort([])
+        []
+        >>> bogo_sort([1])
+        [1]
     """
     while not _is_sorted(array):
         random.shuffle(array)
