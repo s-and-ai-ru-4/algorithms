@@ -1,6 +1,7 @@
 import unittest
 
 from algorithms.data_structures.b_tree import BTree
+from algorithms.data_structures.b_tree import Node as BTreeNode
 from algorithms.data_structures.fenwick_tree import Fenwick_Tree
 from algorithms.tree import construct_tree_postorder_preorder as ctpp
 from algorithms.tree.traversal_inorder import inorder, inorder_rec
@@ -103,6 +104,71 @@ class TestBTree(unittest.TestCase):
 
         self.assertEqual(btree.root.keys, [])
         self.assertEqual(btree.root.children, [])
+
+
+class TestBTreeNodeDeterminism(unittest.TestCase):
+    """Repeatability and input/instance isolation checks for BTree Node (R24-T035)."""
+
+    def test_node_anchors_and_neighbor_btree(self):
+        node = BTreeNode()
+        self.assertEqual([], node.keys)
+        self.assertEqual([], node.children)
+        self.assertTrue(node.is_leaf)
+        self.assertEqual("<id_node: []>", repr(node))
+
+        bt = BTree(2)
+        self.assertEqual(1, bt.min_numbers_of_keys)
+        self.assertEqual(3, bt.max_number_of_keys)
+        self.assertEqual([], bt.root.keys)
+        self.assertTrue(bt.root.is_leaf)
+
+        # Neighboring supported input: BTree(3) (max_number_of_keys = 5)
+        bt_neighbor = BTree(3)
+        self.assertEqual(2, bt_neighbor.min_numbers_of_keys)
+        self.assertEqual(5, bt_neighbor.max_number_of_keys)
+        for key in (20, 10, 30):
+            bt_neighbor.insert_key(key)
+        self.assertEqual([10, 20, 30], bt_neighbor.root.keys)
+        self.assertTrue(bt_neighbor.root.is_leaf)
+        self.assertEqual([10, 20, 30], bt_neighbor.traverse_tree())
+
+    def test_node_repeatability_and_state_isolation(self):
+        # Run 1 in fresh isolated state
+        node_1 = BTreeNode()
+        bt_1 = BTree(2)
+        self.assertEqual([], node_1.keys)
+        self.assertEqual([], node_1.children)
+        self.assertTrue(node_1.is_leaf)
+        self.assertEqual([], bt_1.root.keys)
+
+        # Run 2 in fresh isolated state
+        node_2 = BTreeNode()
+        bt_2 = BTree(2)
+        self.assertEqual([], node_2.keys)
+        self.assertEqual([], node_2.children)
+        self.assertTrue(node_2.is_leaf)
+        self.assertEqual([], bt_2.root.keys)
+
+        # Mutate another Node and BTree(3) between runs
+        other_node = BTreeNode()
+        other_node.keys.extend([5, 15])
+        other_node.children.append(BTreeNode())
+        other_bt = BTree(3)
+        for key in (10, 20, 30, 40, 50, 60):
+            other_bt.insert_key(key)
+        self.assertFalse(other_node.is_leaf)
+        self.assertFalse(other_bt.root.is_leaf)
+
+        # Run 3 after mutations: fresh Node() and BTree(2) remain unaffected
+        node_3 = BTreeNode()
+        bt_3 = BTree(2)
+        self.assertEqual([], node_3.keys)
+        self.assertEqual([], node_3.children)
+        self.assertTrue(node_3.is_leaf)
+        self.assertEqual("<id_node: []>", repr(node_3))
+        self.assertEqual([], bt_3.root.keys)
+        self.assertIsNot(node_1.keys, node_3.keys)
+        self.assertIsNot(node_1.children, node_3.children)
 
 
 class TestConstructTreePreorderPostorder(unittest.TestCase):

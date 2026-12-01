@@ -18,6 +18,10 @@ from __future__ import annotations
 class Node:
     """A node in a B-tree containing keys and child pointers.
 
+    Each instance allocates fresh, isolated ``keys`` and ``children`` lists
+    with no external dependencies (no shared mutable state, randomness, clock,
+    or I/O).
+
     Examples:
         >>> node = Node()
         >>> node.keys
