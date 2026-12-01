@@ -1,5 +1,7 @@
 import unittest
+from dataclasses import fields
 
+from algorithms.common.tree_node import TreeNode
 from algorithms.data_structures.b_tree import BTree
 from algorithms.data_structures.fenwick_tree import Fenwick_Tree
 from algorithms.tree import construct_tree_postorder_preorder as ctpp
@@ -167,6 +169,47 @@ class TestFenwickTree(unittest.TestCase):
         freq[2] += 11
         ft.update_bit(bit_tree, 2, 11)
         self.assertEqual(23, ft.get_sum(bit_tree, 4))
+
+
+class TestCommonTreeNode(unittest.TestCase):
+    """Contract and readability regression tests for TreeNode (R24-T036)."""
+
+    def test_anchors_and_neighbor_contract(self):
+        root = TreeNode(1, TreeNode(2), TreeNode(3))
+        self.assertEqual(1, root.val)
+        self.assertEqual(2, root.left.val)
+        self.assertEqual(3, root.right.val)
+
+        # Neighboring supported input: single left child (right defaults to None)
+        left_only = TreeNode(1, TreeNode(2))
+        self.assertEqual(1, left_only.val)
+        self.assertEqual(TreeNode(2), left_only.left)
+        self.assertIsNone(left_only.right)
+
+        # Default TreeNode()
+        default_node = TreeNode()
+        self.assertEqual(0, default_node.val)
+        self.assertIsNone(default_node.left)
+        self.assertIsNone(default_node.right)
+
+        # Named leaf-state readability helper preserves tree structure
+        self.assertFalse(root.is_leaf)
+        self.assertTrue(root.left.is_leaf)
+        self.assertTrue(root.right.is_leaf)
+        self.assertFalse(left_only.is_leaf)
+        self.assertTrue(left_only.left.is_leaf)
+        self.assertTrue(default_node.is_leaf)
+
+    def test_dataclass_equality_repr_and_fields_preserved(self):
+        a = TreeNode(1, TreeNode(2), TreeNode(3))
+        b = TreeNode(1, TreeNode(2), TreeNode(3))
+        self.assertEqual(a, b)
+        self.assertEqual(
+            "TreeNode(val=1, left=TreeNode(val=2, left=None, right=None), "
+            "right=TreeNode(val=3, left=None, right=None))",
+            repr(a),
+        )
+        self.assertEqual(["val", "left", "right"], [f.name for f in fields(TreeNode)])
 
 
 if __name__ == "__main__":
