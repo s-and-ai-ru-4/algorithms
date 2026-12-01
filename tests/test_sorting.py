@@ -1,3 +1,6 @@
+import doctest
+import importlib
+import random
 import unittest
 
 from algorithms.sorting import (
@@ -36,6 +39,26 @@ def is_sorted(array):
 class TestSuite(unittest.TestCase):
     def test_bogo_sort(self):
         self.assertTrue(is_sorted(bogo_sort([1, 23, 5])))
+
+    def test_bogo_sort_worked_examples_and_doctest(self):
+        # Execute the docstring example and verify zero failures
+        bogo_sort_module = importlib.import_module("algorithms.sorting.bogo_sort")
+        result = doctest.testmod(bogo_sort_module)
+        self.assertGreater(result.attempted, 0)
+        self.assertEqual(0, result.failed)
+
+        # Deterministic check of required cases and in-place mutation contract
+        random.seed(0)
+        data = [3, 1, 2]
+        returned = bogo_sort(data)
+        self.assertIs(returned, data)
+        self.assertEqual([1, 2, 3], returned)
+
+        self.assertEqual([1, 2, 2], bogo_sort([2, 2, 1]))
+        self.assertEqual([1, 2, 3], bogo_sort([1, 2, 3]))
+        self.assertEqual([1, 2, 3], bogo_sort([3, 2, 1]))
+        self.assertEqual([], bogo_sort([]))
+        self.assertEqual([1], bogo_sort([1]))
 
     def test_bitonic_sort(self):
         self.assertTrue(is_sorted(bitonic_sort([1, 3, 2, 5, 65, 23, 57, 1232])))
