@@ -1,0 +1,127 @@
+{
+  "task": "R24-T034",
+  "module": "algorithms/bit_manipulation/bit_operation.py",
+  "function": "get_bit",
+  "public_inputs": {
+    "number": "int",
+    "position": "int (>= 0)"
+  },
+  "mutation_behavior": "pure (no mutation; integers are immutable)",
+  "external_dependencies": "none",
+  "invariant_summary": {
+    "anchors": [
+      {
+        "call": "get_bit(22, 2)",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "call": "get_bit(22, 3)",
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "call": "set_bit(22, 3)",
+        "expected": 30,
+        "actual": 30
+      },
+      {
+        "call": "get_bit(22, 4)",
+        "expected": 1,
+        "actual": 1,
+        "note": "derived neighbor: 22 = 10110_2, bit 4 is 1"
+      }
+    ],
+    "seed": 2026034,
+    "total_cases": 125,
+    "sample_cases": [
+      {
+        "number": 0,
+        "position": 0,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      },
+      {
+        "number": 1,
+        "position": 0,
+        "expected": 1,
+        "actual": 1,
+        "repeated_actual": 1
+      },
+      {
+        "number": 22,
+        "position": 2,
+        "expected": 1,
+        "actual": 1,
+        "repeated_actual": 1
+      },
+      {
+        "number": 22,
+        "position": 3,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      },
+      {
+        "number": 22,
+        "position": 4,
+        "expected": 1,
+        "actual": 1,
+        "repeated_actual": 1
+      },
+      {
+        "number": -1185,
+        "position": 0,
+        "expected": 1,
+        "actual": 1,
+        "repeated_actual": 1
+      },
+      {
+        "number": 9528,
+        "position": 11,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      },
+      {
+        "number": 704,
+        "position": 4,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      },
+      {
+        "number": -9102,
+        "position": 0,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      },
+      {
+        "number": 9371,
+        "position": 25,
+        "expected": 0,
+        "actual": 0,
+        "repeated_actual": 0
+      }
+    ]
+  },
+  "negative_control": {
+    "mutated_return": "return (number & (1 << position)) == 0",
+    "failed_as_expected": true,
+    "failure_message": "Anchor mismatch: {'call': 'get_bit(22, 2)', 'expected': 1, 'actual': 0}"
+  },
+  "native_tests": {
+    "command": "/Users/shanuvashistha/Desktop/algorithms/.venv/bin/python -m pytest tests/test_bit_manipulation.py -k test_get_bit",
+    "returncode": 0,
+    "passed_count": 2
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "black": "26.10.1"
+  }
+}

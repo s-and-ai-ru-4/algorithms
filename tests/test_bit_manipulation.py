@@ -196,6 +196,31 @@ class TestSuite(unittest.TestCase):
         self.assertEqual(1, get_bit(22, 2))
         self.assertEqual(0, get_bit(22, 3))
 
+    def test_get_bit_invariant(self):
+        # Executable source anchors and derived neighboring input (22 = 10110_2)
+        self.assertEqual(1, get_bit(22, 2))
+        self.assertEqual(0, get_bit(22, 3))
+        self.assertEqual(30, set_bit(22, 3))
+        self.assertEqual(1, get_bit(22, 4))  # 22 >> 4 & 1 == 1
+        self.assertEqual(1, get_bit(30, 3))  # bit 3 set in 30 = 11110_2
+
+        # Small readable cases plus 120 deterministic bounded valid cases
+        rng = random.Random(2026034)
+        cases = [(0, 0), (1, 0), (22, 2), (22, 3), (22, 4)]
+        cases.extend(
+            (rng.randint(-10_000, 10_000), rng.randint(0, 30))
+            for _ in range(120)
+        )
+
+        for number, position in cases:
+            expected = (number >> position) & 1
+            first = get_bit(number, position)
+            second = get_bit(int(number), int(position))
+            self.assertEqual(expected, first)
+            self.assertEqual(first, second)
+            self.assertIn(first, (0, 1))
+            self.assertEqual(1, get_bit(set_bit(number, position), position))
+
     def test_set_bit(self):
         # 22 = 10110  --> after set bit at 3th position: 30 = 11110
         self.assertEqual(30, set_bit(22, 3))
