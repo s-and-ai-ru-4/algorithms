@@ -22,10 +22,18 @@ def get_bit(number: int, position: int) -> int:
 
     Args:
         number: The integer to inspect.
-        position: Zero-based bit index (0 is the least significant bit).
+        position: Zero-based bit index (0 is the least significant bit;
+            must be non-negative).
 
     Returns:
-        1 if the bit at *position* is set, 0 otherwise.
+        1 (True) if the bit at *position* is set, 0 (False) otherwise.
+
+    Invariant:
+        For any integer *number* and non-negative *position*,
+        ``get_bit(number, position) == ((number >> position) & 1)``,
+        the call is pure (no mutation or external I/O), repeated calls
+        with equivalent inputs yield the same result, and
+        ``get_bit(set_bit(number, position), position) == 1``.
 
     Examples:
         >>> get_bit(22, 2)
