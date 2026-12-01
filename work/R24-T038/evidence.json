@@ -1,0 +1,95 @@
+{
+  "task": "R24-T038",
+  "module": "algorithms/bit_manipulation/has_alternative_bit.py",
+  "function": "has_alternative_bit",
+  "public_inputs": {
+    "number": "int (documented positive integer)"
+  },
+  "mutation_behavior": "pure (no mutation; integers are immutable)",
+  "external_dependencies": "none",
+  "checks": {
+    "anchors": [
+      {
+        "call": "has_alternative_bit(5)",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "call": "has_alternative_bit(7)",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "call": "has_alternative_bit_fast(5)",
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "neighbor": {
+      "call": "has_alternative_bit(6)",
+      "expected": false,
+      "actual": false,
+      "traced_lines": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        47,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "smallest_rejection_case": {
+      "input": 3,
+      "expected": false,
+      "actual": false,
+      "rejection_line": 44,
+      "traced_lines": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "empty_loop_case": {
+      "input": 0,
+      "expected": true,
+      "actual": true,
+      "fallback_line": 48,
+      "traced_lines": [
+        37,
+        38,
+        39,
+        48
+      ]
+    },
+    "post_failure_valid_call": {
+      "call": "has_alternative_bit(5)",
+      "expected": true,
+      "actual": true
+    }
+  },
+  "native_tests": {
+    "command": "/Users/shanuvashistha/Desktop/algorithms/.venv/bin/python -m pytest tests/test_bit_manipulation.py -k test_has_alternative_bit",
+    "returncode": 0,
+    "passed_count": 3
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "black": "26.10.1"
+  }
+}

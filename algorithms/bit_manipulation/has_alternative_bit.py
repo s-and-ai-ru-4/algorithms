@@ -17,6 +17,11 @@ from __future__ import annotations
 def has_alternative_bit(number: int) -> bool:
     """Check for alternating bits by scanning each pair of adjacent bits.
 
+    The contract is total on non-negative integers: when any adjacent bit pair
+    matches (``first_bit ^ second_bit == 0``), the rejection branch returns
+    ``False`` (for example ``3`` = ``0b11``, ``6`` = ``0b110``, ``7`` = ``0b111``);
+    ``0`` exits the loop immediately and returns ``True``.
+
     Args:
         number: A positive integer to check.
 
